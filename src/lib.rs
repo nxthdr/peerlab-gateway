@@ -631,7 +631,11 @@ async fn set_prefix_rpki(
             rpki_enabled: currently_enabled,
             message: format!(
                 "RPKI ROA already {}",
-                if request.enabled { "enabled" } else { "disabled" }
+                if request.enabled {
+                    "enabled"
+                } else {
+                    "disabled"
+                }
             ),
         }));
     }
@@ -647,7 +651,11 @@ async fn set_prefix_rpki(
         Ok(_) => {
             debug!(
                 "RPKI ROA {} for prefix {} by user {}",
-                if request.enabled { "enabled" } else { "disabled" },
+                if request.enabled {
+                    "enabled"
+                } else {
+                    "disabled"
+                },
                 prefix,
                 user_hash
             );
@@ -656,7 +664,11 @@ async fn set_prefix_rpki(
                 rpki_enabled: request.enabled,
                 message: format!(
                     "RPKI ROA {}",
-                    if request.enabled { "enabled" } else { "disabled" }
+                    if request.enabled {
+                        "enabled"
+                    } else {
+                        "disabled"
+                    }
                 ),
             }))
         }

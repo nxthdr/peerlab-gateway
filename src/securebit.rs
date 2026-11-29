@@ -1,4 +1,4 @@
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use reqwest::Client;
 use scraper::{Html, Selector};
 use std::sync::Arc;
@@ -263,10 +263,7 @@ impl SecurebitClient {
         let add_row_id =
             Self::parse_add_row_id(&html).context("add row not found in RPKI table")?;
 
-        info!(
-            "Adding ROA: {prefix} max-len=48 {}",
-            self.origin_asn
-        );
+        info!("Adding ROA: {prefix} max-len=48 {}", self.origin_asn);
         Self::save_row(&http, "c", &self.origin_asn, prefix, &add_row_id).await?;
 
         // Verify and update cache

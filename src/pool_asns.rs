@@ -12,12 +12,20 @@ pub struct AsnPool {
 impl AsnPool {
     /// Create a new ASN pool with a range
     pub fn new(start: i32, end: i32) -> Self {
-        info!("Created ASN pool: {} - {} ({} ASNs)", start, end, end - start + 1);
+        info!(
+            "Created ASN pool: {} - {} ({} ASNs)",
+            start,
+            end,
+            end - start + 1
+        );
         Self { start, end }
     }
 
     /// Find an available ASN that is not currently assigned in the database
-    pub async fn find_available_asn(&self, database: &Database) -> Result<Option<i32>, sqlx::Error> {
+    pub async fn find_available_asn(
+        &self,
+        database: &Database,
+    ) -> Result<Option<i32>, sqlx::Error> {
         // Get all currently assigned ASNs from database
         let all_mappings = database.get_all_user_mappings().await?;
         let assigned_asns: Vec<i32> = all_mappings.iter().map(|(m, _)| m.asn).collect();
@@ -30,7 +38,10 @@ impl AsnPool {
             }
         }
 
-        debug!("No available ASNs in pool (all {} ASNs assigned)", self.size());
+        debug!(
+            "No available ASNs in pool (all {} ASNs assigned)",
+            self.size()
+        );
         Ok(None)
     }
 

@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use ipnet::Ipv6Net;
-use sqlx::postgres::PgConnectOptions;
 use sqlx::PgPool;
+use sqlx::postgres::PgConnectOptions;
 use tracing::debug;
 use uuid::Uuid;
 
@@ -357,7 +357,10 @@ mod tests {
             "postgresql://[2a06:de00:50:cafe:10::116]:5432/peerlab_gateway?user=postgres&password=hunter2&sslmode=disable",
         );
         assert!(!target.contains("hunter2"), "password leaked in {target}");
-        assert!(!target.contains("password"), "credential leaked in {target}");
+        assert!(
+            !target.contains("password"),
+            "credential leaked in {target}"
+        );
         assert_eq!(target, "[2a06:de00:50:cafe:10::116]:5432/peerlab_gateway");
     }
 
