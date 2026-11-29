@@ -357,12 +357,13 @@ async fn revoke_prefix(
 
     // Ensure RPKI ROA is enabled before revoking (for RPKI stability)
     if let Some(ref securebit) = state.securebit
-        && let Err(err) = securebit.ensure_roa(&prefix).await {
-            warn!(
-                "Failed to ensure RPKI ROA for {} before revocation: {}",
-                prefix, err
-            );
-        }
+        && let Err(err) = securebit.ensure_roa(&prefix).await
+    {
+        warn!(
+            "Failed to ensure RPKI ROA for {} before revocation: {}",
+            prefix, err
+        );
+    }
 
     // Delete the prefix lease
     match state
