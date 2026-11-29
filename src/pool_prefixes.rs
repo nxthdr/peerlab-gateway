@@ -92,7 +92,7 @@ mod tests {
         writeln!(file, "2001:db8:1::/48").unwrap();
         writeln!(file, "2001:db8:2::/48").unwrap();
         writeln!(file, "# This is a comment").unwrap();
-        writeln!(file, "").unwrap();
+        writeln!(file).unwrap();
         writeln!(file, "2001:db8:3::/48").unwrap();
 
         let pool = PrefixPool::from_file(file.path()).unwrap();

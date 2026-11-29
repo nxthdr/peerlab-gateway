@@ -15,7 +15,6 @@ use axum::{
     response::Response,
     routing::{get, post},
 };
-use hex;
 use ipnet::Ipv6Net;
 use metrics::counter;
 use sha2::{Digest, Sha256};
@@ -357,14 +356,13 @@ async fn revoke_prefix(
     };
 
     // Ensure RPKI ROA is enabled before revoking (for RPKI stability)
-    if let Some(ref securebit) = state.securebit {
-        if let Err(err) = securebit.ensure_roa(&prefix).await {
+    if let Some(ref securebit) = state.securebit
+        && let Err(err) = securebit.ensure_roa(&prefix).await {
             warn!(
                 "Failed to ensure RPKI ROA for {} before revocation: {}",
                 prefix, err
             );
         }
-    }
 
     // Delete the prefix lease
     match state

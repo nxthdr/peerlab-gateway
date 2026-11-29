@@ -232,12 +232,11 @@ impl SecurebitClient {
     pub async fn list_roas(&self) -> Result<Vec<Roa>> {
         {
             let guard = self.cache.read().await;
-            if let Some(cached) = guard.as_ref() {
-                if cached.fetched_at.elapsed() < CACHE_TTL {
+            if let Some(cached) = guard.as_ref()
+                && cached.fetched_at.elapsed() < CACHE_TTL {
                     debug!("Serving ROA list from cache");
                     return Ok(cached.roas.clone());
                 }
-            }
         }
 
         debug!("ROA cache miss or expired, fetching from Securebit");

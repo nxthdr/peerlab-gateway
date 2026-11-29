@@ -94,6 +94,12 @@ pub struct AgentStore {
     agents: Arc<RwLock<HashMap<String, Agent>>>,
 }
 
+impl Default for AgentStore {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl AgentStore {
     pub fn new() -> Self {
         Self {
