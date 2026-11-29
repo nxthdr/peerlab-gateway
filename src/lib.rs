@@ -15,7 +15,6 @@ use axum::{
     response::Response,
     routing::{get, post},
 };
-use hex;
 use ipnet::Ipv6Net;
 use metrics::counter;
 use sha2::{Digest, Sha256};
@@ -357,13 +356,13 @@ async fn revoke_prefix(
     };
 
     // Ensure RPKI ROA is enabled before revoking (for RPKI stability)
-    if let Some(ref securebit) = state.securebit {
-        if let Err(err) = securebit.ensure_roa(&prefix).await {
-            warn!(
-                "Failed to ensure RPKI ROA for {} before revocation: {}",
-                prefix, err
-            );
-        }
+    if let Some(ref securebit) = state.securebit
+        && let Err(err) = securebit.ensure_roa(&prefix).await
+    {
+        warn!(
+            "Failed to ensure RPKI ROA for {} before revocation: {}",
+            prefix, err
+        );
     }
 
     // Delete the prefix lease
@@ -631,7 +630,11 @@ async fn set_prefix_rpki(
             rpki_enabled: currently_enabled,
             message: format!(
                 "RPKI ROA already {}",
-                if request.enabled { "enabled" } else { "disabled" }
+                if request.enabled {
+                    "enabled"
+                } else {
+                    "disabled"
+                }
             ),
         }));
     }
@@ -647,7 +650,11 @@ async fn set_prefix_rpki(
         Ok(_) => {
             debug!(
                 "RPKI ROA {} for prefix {} by user {}",
-                if request.enabled { "enabled" } else { "disabled" },
+                if request.enabled {
+                    "enabled"
+                } else {
+                    "disabled"
+                },
                 prefix,
                 user_hash
             );
@@ -656,7 +663,11 @@ async fn set_prefix_rpki(
                 rpki_enabled: request.enabled,
                 message: format!(
                     "RPKI ROA {}",
-                    if request.enabled { "enabled" } else { "disabled" }
+                    if request.enabled {
+                        "enabled"
+                    } else {
+                        "disabled"
+                    }
                 ),
             }))
         }

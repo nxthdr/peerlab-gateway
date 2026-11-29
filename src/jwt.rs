@@ -217,7 +217,7 @@ impl JwtValidator {
         })?;
 
         debug!("Successfully fetched JWKS");
-        Ok(Self::parse_jwks(jwks)?)
+        Self::parse_jwks(jwks)
     }
 
     fn parse_jwks(jwks: Value) -> Result<HashMap<String, DecodingKey>, AuthorizationError> {
@@ -238,10 +238,10 @@ impl JwtValidator {
                 match kty {
                     // Handle RSA keys
                     "RSA" => {
-                        if let (Some(n), Some(e)) = (key["n"].as_str(), key["e"].as_str()) {
-                            if let Ok(decoding_key) = DecodingKey::from_rsa_components(n, e) {
-                                keys.insert(kid.to_string(), decoding_key);
-                            }
+                        if let (Some(n), Some(e)) = (key["n"].as_str(), key["e"].as_str())
+                            && let Ok(decoding_key) = DecodingKey::from_rsa_components(n, e)
+                        {
+                            keys.insert(kid.to_string(), decoding_key);
                         }
                     }
                     // Handle EC (Elliptic Curve) keys
