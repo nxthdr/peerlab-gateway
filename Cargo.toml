@@ -19,7 +19,7 @@ tower-http = { version = "0.7", features = ["trace", "cors"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 metrics = "0.25"
-metrics-exporter-prometheus = "0.18"
+metrics-exporter-prometheus = "0.19"
 uuid = { version = "1.7", features = ["v4", "serde"] }
 sqlx = { version = "0.9", features = ["runtime-tokio", "tls-rustls-ring", "postgres", "chrono", "uuid", "migrate"] }
 sha2 = "0.11"
